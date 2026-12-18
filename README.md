@@ -1,47 +1,436 @@
-# WebLens AI 2.0 · Website Search Agent
+# 🔎 WebLens AI V2
 
-## Windows quick start
+### Autonomous Multi-Agent Web Intelligence Platform
 
-1. Stop the old app with Ctrl+C. Extract the ZIP to a fresh, writable folder. Keep the old folder as a backup. Use Python 3.11 or 3.12 with the Windows py launcher.
-2. Double-click Configure_Keys.bat. It opens the project .env in Notepad. Set a NEW Gemini key from https://aistudio.google.com/apikey and a DIFFERENT Firecrawl key from https://www.firecrawl.dev/. Keep gemini-3.5-flash as the primary model or select a model enabled for your account. Save and close. Blank keys are fine to try the offline sample. Never share .env. Revoke any key exposed in chat or logs.
-3. Double-click Start_WebLens.bat for Streamlit at http://127.0.0.1:8501. Wait for dependency installation on first launch. Click View sample to check the offline workflow. Use Web Search for live research and Extract for a custom schema. Enter a full URL to read one page. Use the JSON tab to download records. Select Auto to let Gemini choose whether to search. Restart the terminal after configuration changes.
-4. Optional Start_React.bat opens the compiled React/FastAPI app at http://127.0.0.1:8000. It includes accounts, resume PDF upload, history, collections, monitoring and Excel exports. Node is only needed to edit the frontend. Streamlit stores recent runs in session memory, separate from SQLite. To migrate existing React data, stop both servers, back up the original workspace.db and copy that database into the new folder before first launch. Never replace a database containing unsaved work.
-5. Optional Check_Providers.bat runs paid or quota-consuming live requests for tool selection, Firecrawl Markdown and a combined cited answer. It prints status without keys. Sample mode and automated tests work without provider credentials.
+**Search smarter. Research deeper. Discover reliable information from the live web.**
 
-## Changes and limits
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20WebLens-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://weblens-ai.netlify.app/)
+[![Backend](https://img.shields.io/badge/Backend-Render-7957D5?style=for-the-badge&logo=render)](https://weblens-ai.onrender.com/)
+[![API Docs](https://img.shields.io/badge/API-Swagger-85EA2D?style=for-the-badge&logo=swagger)](https://weblens-ai.onrender.com/docs)
 
-- Both apps share engine.py and providers.py. Model selection is limited to GEMINI_MODEL and comma-separated GEMINI_FALLBACKS. A 404 can move to another configured Gemini model. Network errors and temporary 5xx failures trigger bounded backoff and fallback. 401, 403 and 429 stop automatic retries. Never retry a stream once a claim was emitted. Retries may consume credits. A persistent outage can still prevent generation.
-- With a working search key and failed AI generation, clearly labeled raw excerpts remain available when possible. Firecrawl search requests 3–5 Markdown pages per query. Deep research can make up to three queries. A process-local cache reuses identical recent Firecrawl requests for 90 seconds. Pasted URLs use the public HTML reader. The sampled jobs are fictional.
-- In React, /health and /api/health report local configuration. /v1/models and /api/models list configured candidates only. /favicon.ico serves the project icon. /api/providers/status shows the most recent provider attempt in this process. /api/analytics shows saved-run totals. HTTP 200 on the search stream indicates that the connection opened. Read the final result or error event to confirm completion.
-- Set a new key if your credentials have been shared. Do not place the same key in both fields. The client blocks identical values. Avoid entering private data in queries. Model requests include the question and page excerpts. Inspect any generated claim and open the original link before relying on it.
+## 🌐 Live Demo
 
-## Manual setup and React details
+**Launch Application:** https://weblens-ai.netlify.app/
 
-If setup fails, open PowerShell in the extracted project directory and run the following commands. On macOS or Linux use python3.11 and .venv/bin/python instead. Copy .env.example to .env if needed.
+| Service | URL |
+|---|---|
+| Frontend | [WebLens AI — Netlify](https://weblens-ai.netlify.app/) |
+| Backend | [FastAPI — Render](https://weblens-ai.onrender.com/) |
+| API Documentation | [Swagger UI](https://weblens-ai.onrender.com/docs) |
+| Health Check | [Backend Health](https://weblens-ai.onrender.com/health) |
 
-~~~powershell
+---
+
+## 📖 Overview
+
+WebLens AI is an intelligent web research platform designed to search, read, analyze and synthesize information from live websites.
+
+Unlike traditional chatbots that rely primarily on pretrained knowledge, WebLens AI integrates live web retrieval, autonomous tool selection, structured data extraction and AI-powered reasoning to deliver research-oriented answers with source citations.
+
+The platform combines Google Gemini, Firecrawl, LangGraph, FastAPI and a modern React interface to provide an interactive AI research experience.
+
+## ✨ Key Features
+
+### Intelligent AI Research
+
+- Autonomous multi-agent research workflow
+- Live web search and website scraping
+- AI-powered answer generation
+- Deep research mode
+- Website URL reader
+- Multi-source information synthesis
+- Interactive source citations
+- Structured JSON extraction
+- Website comparison
+- Follow-up research questions
+- AI model fallback and retry handling
+
+### Advanced Productivity
+
+- Search history
+- Saved research collections
+- Website monitoring
+- Resume and job matching
+- PDF, Excel, CSV and JSON exports
+- AI provider monitoring
+- Usage analytics
+- User authentication
+
+### Premium UI/UX
+
+- Modern SaaS interface
+- Responsive desktop and mobile layouts
+- Interactive AI robot assistant
+- Animated internet globe
+- Glassmorphism and mesh gradients
+- Dark and light themes
+- Live research activity indicators
+- Streaming response interface
+- Skeleton loading animations
+- Keyboard shortcuts
+- Progressive Web App support
+
+## 🛠️ Technology Stack
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render)
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| AI Orchestration | LangGraph |
+| Large Language Model | Google Gemini |
+| Web Search | Firecrawl |
+| Database | SQLite |
+| Alternative Interface | Streamlit |
+| Communication | REST API, Server-Sent Events |
+| Frontend Hosting | Netlify |
+| Backend Hosting | Render |
+| Version Control | Git and GitHub |
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend - Netlify]
+    B --> C[Netlify API Proxy]
+    C --> D[FastAPI Backend - Render]
+    D --> E[LangGraph Agent Supervisor]
+    E --> F[Web Search Agent]
+    E --> G[Website Reader Agent]
+    E --> H[AI Research Agent]
+    F --> I[Firecrawl API]
+    G --> I
+    H --> J[Google Gemini API]
+    I --> K[Source Processing]
+    J --> L[Answer Generation]
+    K --> L
+    L --> M[Citations and Structured Results]
+    M --> D
+    D --> B
+    D <--> N[(SQLite Database)]
+```
+
+## 🤖 AI Research Workflow
+
+1. The user submits a research question or website URL.
+2. The agent supervisor analyzes the request.
+3. The system selects appropriate search or website-reading tools.
+4. Firecrawl retrieves relevant websites and Markdown content.
+5. The research pipeline processes and organizes the retrieved information.
+6. Gemini generates a synthesized answer when available.
+7. Source citations are associated with research results.
+8. Results are returned to the frontend.
+9. Research history and collections can be stored in the database.
+
+## 📁 Project Structure
+
+```text
+WebLens-AI/
+├── public/
+│   ├── _redirects
+│   ├── icon192.png
+│   ├── icon512.png
+│   ├── manifest.webmanifest
+│   └── sw.js
+├── dist/
+├── .streamlit/
+├── main.tsx
+├── visuals.tsx
+├── style.css
+├── globe.mjs
+├── land.json
+├── index.html
+├── engine.py
+├── providers.py
+├── server.py
+├── launch.py
+├── streamlit_app.py
+├── check_providers.py
+├── test_engine.py
+├── smoke.py
+├── requirements.txt
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── tsconfig.json
+├── netlify.toml
+├── vercel.json
+├── .env.example
+├── .gitignore
+├── Configure_Keys.bat
+├── Check_Providers.bat
+├── Start_React.bat
+├── Start_WebLens.bat
+└── README.md
+```
+
+## 🚀 Local Installation
+
+### Prerequisites
+
+- Python 3.11+
+- Node.js 22 recommended
+- npm
+- Git
+- Gemini API key
+- Firecrawl API key
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Kamaleshkumar15/WebLens-AI.git
+cd WebLens-AI
+```
+
+### Step 2: Create Python Virtual Environment
+
+```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address 127.0.0.1
-~~~
+```
 
-## React workspace guide
+Activate the environment:
 
-- **No keys** gives Wikipedia introductory excerpts over the internet and public static HTML reading. Use a focused topic such as Quantum computing. General web search, job discovery and date or domain filters need Firecrawl. AI routing, synthesis, translation and custom extraction need Gemini. For full functionality use both keys.
-- **Auto** chooses search, supplied URLs, prior evidence or a direct response. Direct responses have no web evidence. Use Web Search to require retrieval. A pasted URL takes priority. Deep Research plans up to three searches with 3–5 results requested per search. Fewer pages can be readable. The service keeps 24,000 characters per page and sends up to 6,000 per source to Gemini. Search filters apply to search requests, not pasted URLs.
-- **Compare** accepts multiple full URLs separated by spaces. Table displays records as columns. **Extract** accepts custom field names and types. Missing values are null. The Jobs link field uses the retrieved source address. Check the posting for current status and application instructions.
-- **Evidence** checks normalized quote presence in the linked text. It cannot establish factual truth or that every field follows from the quote. Select a citation to inspect the page. The Activity tab and streaming events show workflow progress. Stop disconnects the UI and may not cancel provider charges.
-- **Memory** uses per-user SQLite history and the preceding saved turn for follow-ups. Reopen a search from History to continue. Choose New search for unrelated questions. Guest access depends on a 7-day cookie. Register before leaving to keep guest history. Signing into an existing account switches workspaces.
-- **Resume** accepts text PDFs up to 3 MB, first six pages, or pasted skills. Matching counts exact skill substrings, with equal weight. Resume text stays on the local server for matching and is not stored in history. Matching results are saved. Queries and page text can go to external providers.
-- **Monitors** checks up to ten URLs per user at startup of each monitor and hourly while the single server is running. A keyword restricts comparisons to matching lines. Open Monitors again to refresh status. Changes appear in the app only. It does not send email. Reader and monitors require direct public internet access. JavaScript-only, blocked, private and authenticated pages may fail.
-- **Export** offers CSV, JSON and Excel for records, Markdown for answers, and browser Print to PDF for the current tab. PWA caches visited frontend assets after activation. API requests require a running backend.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-## Development and tests
+### Step 3: Install Backend Dependencies
 
-Use Node 22.12+ or 24, npm ci, npx tsc, then npm run build to replace dist. npm run dev proxies /api to port 8000. The globe uses projected Natural Earth land points from world-atlas. Regenerate with node globe.mjs. The robot uses CSS and pointer tracking.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-Run python -m unittest -v inside the virtual environment. For browser tests install playwright, run python -m playwright install chromium, start python -m uvicorn server:app --port 8011 and run python smoke.py from another terminal. Chrome screenshots are saved locally. The Python tests use a temporary database. The browser tests create guest sample records.
+### Step 4: Configure Environment Variables
 
-This is a local application. Agent roles are functions in a shared graph, with scheduled monitoring in a separate worker. Local authentication, SQLite, a personal usage summary and previous-turn context replace the proposed cloud identity, vector database and administrator dashboard. Before public deployment add rate limits, account recovery, persistent storage, controlled outbound networking, file resource limits and production session management. Do not expose the development server publicly.
+Create a private `.env` file from `.env.example`.
 
-Validation covered a Linux build, Chromium desktop and mobile viewport smoke tests, local authentication, account isolation, sample matching, spreadsheet generation, blocked local URLs, mocked monitoring and mocked extraction. Recheck live services, Windows launch, mobile devices, Safari and Firefox on your target setup.
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the following variables:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+FIRECRAWL_API_KEY=your_firecrawl_api_key
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_FALLBACKS=gemini-flash-latest,gemini-3.5-flash-lite
+```
+
+Obtain API credentials from:
+
+- [Google AI Studio](https://aistudio.google.com/apikey)
+- [Firecrawl](https://www.firecrawl.dev/)
+
+Model availability and API quotas depend on your provider account.
+
+Never commit your private `.env` file or real API credentials to GitHub.
+
+### Step 5: Start Backend
+
+```powershell
+python -m uvicorn server:app --reload --port 8000
+```
+
+Backend URL:
+
+http://127.0.0.1:8000
+
+### Step 6: Start Frontend
+
+Open another terminal:
+
+```bash
+npm ci
+npm run dev
+```
+
+Frontend URL:
+
+http://localhost:5173
+
+### Step 7: Production Build
+
+```bash
+npm run build
+```
+
+The production frontend is generated inside the `dist` directory.
+
+## 🖥️ Alternative Streamlit Interface
+
+WebLens AI also provides a Python-based Streamlit interface.
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+Open:
+
+http://localhost:8501
+
+## ⚡ Windows Quick Start
+
+The project includes convenient Windows batch scripts.
+
+| Script | Purpose |
+|---|---|
+| Configure_Keys.bat | Configure API credentials |
+| Start_React.bat | Launch React and FastAPI |
+| Start_WebLens.bat | Launch Streamlit |
+| Check_Providers.bat | Diagnose AI provider connectivity |
+
+## 🔌 REST API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Application health |
+| GET | `/api/health` | API health |
+| GET | `/api/models` | Configured AI models |
+| GET | `/v1/models` | Model information |
+| GET | `/api/providers/status` | Provider monitoring |
+| GET | `/api/analytics` | Usage analytics |
+| GET | `/api/me` | Session information |
+| POST | `/api/auth` | Authentication |
+| GET | `/api/list` | Research history |
+| GET | `/api/run/{id}` | Research result |
+| POST | `/api/search` | AI research request |
+
+Explore the complete API through [Swagger Documentation](https://weblens-ai.onrender.com/docs).
+
+## ☁️ Cloud Deployment
+
+### Frontend — Netlify
+
+| Setting | Value |
+|---|---|
+| Framework | React + Vite |
+| Branch | main |
+| Build Command | npm run build |
+| Publish Directory | dist |
+| Node Version | 22 |
+
+Netlify forwards API requests to the Render backend using redirect rules.
+
+### Backend — Render
+
+| Setting | Value |
+|---|---|
+| Runtime | Python |
+| Branch | main |
+| Build Command | pip install -r requirements.txt |
+| Health Check | /health |
+
+Start command:
+
+```bash
+python -m uvicorn server:app --host 0.0.0.0 --port $PORT
+```
+
+Private AI provider credentials are configured exclusively on the backend.
+
+## 💡 Example Research Queries
+
+- What are the latest developments in artificial intelligence?
+- Find recent AI internship opportunities in Chennai.
+- Compare React and Angular.
+- Explain LangChain and LangGraph with examples.
+- Analyze https://www.zoho.com/
+- Extract website product information into structured JSON.
+- Research emerging generative AI technologies.
+
+## 🧪 Testing
+
+Run the automated test suite:
+
+```powershell
+python -m unittest discover -v
+```
+
+Check AI provider connectivity:
+
+```powershell
+python check_providers.py
+```
+
+## 📊 Current Deployment Status
+
+| Component | Status |
+|---|---|
+| React Frontend | Deployed |
+| FastAPI Backend | Deployed |
+| Netlify Hosting | Published |
+| Render Hosting | Live |
+| Frontend–Backend API Integration | Verified |
+| Backend Health Check | Passed |
+| Firecrawl Retrieval | Verified |
+| Gemini Generation | Rate-limit issue under investigation |
+| Production Streaming | Requires further validation |
+
+## 🔒 Security and Reliability
+
+- Backend-only API credentials
+- Environment-based configuration
+- Git secret protection
+- Provider retry and fallback mechanisms
+- Request timeout handling
+- Website input validation
+- Source-aware research processing
+
+## ⚠️ Known Limitations
+
+- Gemini API rate limits may temporarily prevent AI-generated answers.
+- Long-running research requests may exceed hosting proxy timeouts.
+- Free hosting instances may experience cold starts.
+- SQLite data may not persist across cloud instance replacements.
+- Production authentication, streaming and export functionality require further validation.
+
+## 🗺️ Future Roadmap
+
+- [ ] Resolve Gemini quota and streaming reliability issues
+- [ ] PostgreSQL database integration
+- [ ] Advanced research caching
+- [ ] Production API rate limiting
+- [ ] Local LLM integration using Ollama
+- [ ] Additional AI model providers
+- [ ] Advanced research reports
+- [ ] Voice-based AI research
+- [ ] Improved multilingual support
+- [ ] Automated deployment testing
+- [ ] Browser extension
+
+## 🤝 Contributing
+
+Contributions, suggestions and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Submit a pull request.
+
+## 👨‍💻 Developer
+
+**Kamaleshkumar S**
+
+- [GitHub](https://github.com/Kamaleshkumar15)
+- [LinkedIn](https://linkedin.com/in/kamaleshkumar-s-8005412a3/)
+- [Portfolio](https://portfolio2026-sigma-blond.vercel.app/)
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a star.
+
+---
+
+**WebLens AI V2 — Explore the web with intelligent research.**
+
+[🚀 Launch Live Application](https://weblens-ai.netlify.app/)
