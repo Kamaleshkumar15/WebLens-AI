@@ -1,0 +1,35 @@
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db*
+*.sqlite
+*.sqlite3
+
+# Node.js
+node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Cache
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db

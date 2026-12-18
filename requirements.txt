@@ -1,0 +1,13 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pydantic>=2.10,<3
+langgraph>=1,<2
+apscheduler>=3.11,<4
+python-dotenv>=1,<2
+httpx[socks]>=0.28,<1
+urllib3>=2.5,<3
+beautifulsoup4>=4.13,<5
+markdownify>=1,<2
+pypdf>=6,<7
+openpyxl>=3.1,<4
+streamlit>=1.45,<2
