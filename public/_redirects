@@ -1,0 +1,4 @@
+/api/* https://weblens-ai.onrender.com/api/:splat 200!
+/v1/* https://weblens-ai.onrender.com/v1/:splat 200!
+/health https://weblens-ai.onrender.com/health 200!
+/* /index.html 200
